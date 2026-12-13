@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  --texto: #15252f;
+  --texto-suave: #425865;
+  --acento: #075f65;
+  --borde: #d7e4e6;
+  --fondo: #f5faf9;
+  font: 100%/1.65 system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+.ancho { width: min(100% - 2.5rem, 55rem); margin-inline: auto; }
+.cabecera { background: white; border-bottom: 1px solid var(--borde); }
+.barra { display: flex; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; padding-block: .85rem; }
+.marca { font-size: 1.2rem; font-weight: 680; color: var(--texto); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
+nav a { display: inline-flex; align-items: center; padding: .5rem .75rem; min-height: 2.75rem; border-radius: .35rem; text-decoration: none; }
+nav a:hover, nav a[aria-current] { background: #e4f2ef; }
+nav a[aria-current] { font-weight: 660; }
+a { color: var(--acento); text-underline-offset: .2em; overflow-wrap: anywhere; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; }
+.contenido { padding-block: clamp(2.5rem, 7vw, 5rem); flex: 1; }
+h1, h2 { line-height: 1.16; margin: 0 0 .7rem; }
+h1 { font-size: clamp(2.25rem, 6vw, 4rem); letter-spacing: -.045em; font-weight: 710; }
+h2 { font-size: 1.35rem; font-weight: 670; }
+p { margin: 0 0 .8rem; max-width: 68ch; }
+.entrada { color: var(--texto-suave); font-size: clamp(1.05rem, 2.5vw, 1.23rem); max-width: 57ch; margin-bottom: 2.25rem; }
+.bloque { border-top: 1px solid var(--borde); padding-top: 1.4rem; margin-top: 1.4rem; }
+.pie { border-top: 1px solid var(--borde); padding-block: 1.25rem; color: var(--texto-suave); font-size: .9rem; }
+.salto { position: absolute; top: .5rem; left: .5rem; padding: .5rem; background: white; transform: translateY(-180%); }
+.salto:focus { transform: none; }
+@media (max-width: 29rem) {
+  .ancho { width: calc(100% - 2rem); }
+  .barra { align-items: flex-start; flex-direction: column; }
+  nav a { padding-inline: .5rem; }
+}
